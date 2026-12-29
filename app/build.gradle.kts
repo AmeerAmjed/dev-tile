@@ -34,6 +34,9 @@ android {
         release {
             // Without the key, the release build is left unsigned.
             signingConfig = signingConfigs.findByName("release")
+            // Shrinking removes the unused parts of the libraries, which keeps the APK small.
+            isMinifyEnabled = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
         }
     }
     compileOptions {
