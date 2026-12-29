@@ -10,7 +10,7 @@ It's handy if you switch them often, for example because an app refuses to run w
 
 ## What it does
 
-- **Tap** turns both settings on or off. Turning off also stops wireless debugging.
+- **Tap** turns both settings on or off. Turning off also stops wireless debugging, and turning on again brings it back if it was on.
 - **Long-press** opens Developer options.
 - **On a locked phone**, turning it on asks you to unlock first. Turning it off doesn't.
 
@@ -43,7 +43,7 @@ Android doesn't let apps change these settings on their own, so you grant `WRITE
 
 - `development_settings_enabled`
 - `adb_enabled`
-- `adb_wifi_enabled` (only to turn it off)
+- `adb_wifi_enabled` (turned off with the others, and back on if it was on before)
 
 The code that does this is in [DevSettings.kt](app/src/main/java/io/github/hasanalqaisi/devtile/DevSettings.kt).
 

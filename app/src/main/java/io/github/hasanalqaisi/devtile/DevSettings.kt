@@ -11,6 +11,9 @@ object DevSettings {
     private const val USB = Settings.Global.ADB_ENABLED
     private const val WIFI = "adb_wifi_enabled"
 
+    private const val PREFS = "dev_settings"
+    private const val RESTORE_WIFI = "restore_wifi"
+
     val watchedUris: List<Uri> = listOf(DEV, USB).map(Settings.Global::getUriFor)
 
     fun hasPermission(context: Context) =
@@ -22,12 +25,20 @@ object DevSettings {
 
     /** Throws SecurityException if the permission is missing or the phone maker blocks the change. */
     fun set(context: Context, on: Boolean) {
+        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         if (on) {
             write(context, DEV, 1)
             write(context, USB, 1)
+            if (prefs.getBoolean(RESTORE_WIFI, false)) {
+                write(context, WIFI, 1)
+                prefs.edit().remove(RESTORE_WIFI).apply()
+            }
         } else {
             // Wireless debugging goes off too, as it does when Settings turns developer options off.
-            if (read(context, WIFI)) write(context, WIFI, 0)
+            // Remember whether it was on, so that turning on again can bring it back.
+            val wifiOn = read(context, WIFI)
+            prefs.edit().putBoolean(RESTORE_WIFI, wifiOn).apply()
+            if (wifiOn) write(context, WIFI, 0)
             write(context, USB, 0)
             write(context, DEV, 0)
         }
